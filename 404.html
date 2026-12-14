@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page Not Found — Abhimannyu V A</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("portfolio-theme");
+          var useDark = saved ? saved === "dark" : true;
+          document.documentElement.classList.toggle("dark", useDark);
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <main style="display:flex;align-items:center;justify-content:center;padding:2rem;">
+      <div class="glass-panel card-pad" style="max-width:30rem;text-align:center;">
+        <span class="badge badge--blue badge--mono">404 · Not Found</span>
+        <h1 class="font-display" style="margin:1rem 0 0.5rem;font-size:1.75rem;">
+          Page not found
+        </h1>
+        <p style="margin:0 0 1.5rem;font-size:0.9rem;color:var(--text-secondary);">
+          The requested page or case study URL does not exist.
+        </p>
+        <a href="./index.html" class="btn btn--primary">Return to Portfolio</a>
+      </div>
+    </main>
+  </body>
+</html>

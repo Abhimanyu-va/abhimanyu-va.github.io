@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Project Case Study — Abhimannyu V A</title>
+    <meta
+      name="description"
+      content="Detailed cybersecurity project and lab case study by Abhimannyu V A."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("portfolio-theme");
+          var useDark = saved ? saved === "dark" : true;
+          document.documentElement.classList.toggle("dark", useDark);
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+    </div>
+
+    <canvas id="network-canvas" aria-hidden="true"></canvas>
+
+    <!-- Navigation -->
+    <header class="site-header">
+      <nav class="navbar" id="main-navbar" aria-label="Primary navigation">
+        <a href="./index.html" class="brand-link">
+          <svg viewBox="0 0 32 32" fill="none" width="28" height="28" aria-hidden="true">
+            <defs>
+              <linearGradient id="navShieldGrad" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#10B981" />
+                <stop offset="100%" stop-color="#38BDF8" />
+              </linearGradient>
+            </defs>
+            <path d="M16 3L26.5 7.5V15.5C26.5 22.1 22 27.6 16 29.5C10 27.6 5.5 22.1 5.5 15.5V7.5L16 3Z" stroke="url(#navShieldGrad)" stroke-width="1.75" fill="url(#navShieldGrad)" fill-opacity="0.1" />
+            <path d="M11.5 20.5L16 10.5L20.5 20.5M13.2 17.3H18.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="brand-link__text">
+            <span class="brand-link__name">Abhimannyu V A</span>
+            <span class="brand-link__sub">Cybersecurity · SOC</span>
+          </span>
+        </a>
+
+        <div class="nav-links">
+          <a href="./index.html#about" class="nav-link">About</a>
+          <a href="./index.html#skills" class="nav-link">Skills</a>
+          <a href="./index.html#projects" class="nav-link is-active">Projects</a>
+          <a href="./index.html#terminal" class="nav-link">Terminal</a>
+          <a href="./index.html#journey" class="nav-link">Journey</a>
+          <a href="./index.html#contact" class="nav-link">Contact</a>
+        </div>
+
+        <div class="nav-controls">
+          <button
+            type="button"
+            class="cmd-trigger"
+            id="open-cmd-btn"
+            aria-label="Open command palette"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" />
+            </svg>
+            <span>Search</span>
+            <kbd class="kbd">Ctrl K</kbd>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle-btn"
+            aria-label="Switch to light mode"
+          >
+            <span id="theme-icon-slot" aria-hidden="true"></span>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="Open menu"
+            aria-expanded="false"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+        <a href="./index.html#about" class="mobile-drawer__link">About</a>
+        <a href="./index.html#skills" class="mobile-drawer__link">Skills</a>
+        <a href="./index.html#projects" class="mobile-drawer__link is-active">Projects</a>
+        <a href="./index.html#terminal" class="mobile-drawer__link">Terminal</a>
+        <a href="./index.html#journey" class="mobile-drawer__link">Journey</a>
+        <a href="./index.html#contact" class="mobile-drawer__link">Contact</a>
+        <button
+          type="button"
+          id="mobile-cmd-btn"
+          class="mobile-drawer__link"
+          style="display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border-subtle);background:transparent;cursor:pointer;margin-top:0.25rem;"
+        >
+          <span>Command Palette</span>
+          <kbd class="kbd">Ctrl K</kbd>
+        </button>
+      </div>
+    </header>
+
+    <main style="padding:7.5rem 0 6rem;">
+      <article class="container" style="max-width:64rem;" id="case-study-root"></article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="brand-link" style="padding:0;">
+            <div>
+              <p class="font-display" style="margin:0;font-size:0.875rem;font-weight:600;">Abhimannyu V A</p>
+              <p style="margin:0;font-size:0.75rem;color:var(--text-muted);">
+                Aspiring Cybersecurity &amp; SOC Analyst · Wayanad, Kerala, India
+              </p>
+            </div>
+          </div>
+
+          <div class="footer-links" id="footer-links"></div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Command Palette Modal -->
+    <div
+      class="cmd-backdrop"
+      id="cmd-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Command palette"
+    >
+      <div class="cmd-modal" id="cmd-modal">
+        <div class="cmd-search-row">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="text"
+            id="cmd-input"
+            class="cmd-input"
+            placeholder="Jump to a section, project case study, or action..."
+            aria-label="Search portfolio commands"
+          />
+          <button type="button" id="cmd-close-btn" class="icon-btn" style="width:1.75rem;height:1.75rem;" aria-label="Close command palette">
+            ✕
+          </button>
+        </div>
+        <div class="cmd-list" id="cmd-list"></div>
+        <div style="display:flex;justify-content:space-between;padding:0.5rem 1rem;border-top:1px solid var(--border-subtle);font-family:var(--font-mono);font-size:0.6875rem;color:var(--text-muted);">
+          <span>↑↓ navigate · ↵ select</span>
+          <span>ESC to close</span>
+        </div>
+      </div>
+    </div>
+
+    <script src="./js/portfolio-data.js"></script>
+    <script src="./js/main.js"></script>
+    <script src="./js/project-page.js"></script>
+  </body>
+</html>

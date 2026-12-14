@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abhimannyu V A — Aspiring Cybersecurity &amp; SOC Analyst</title>
+    <meta
+      name="description"
+      content="Portfolio of Abhimannyu V A, a BCA graduate and cybersecurity learner trained at Offenso Hackers Academy, focusing on SOC Operations, Threat Detection, Vulnerability Assessment, and Penetration Testing."
+    />
+    <meta
+      name="keywords"
+      content="Abhimannyu V A, Cybersecurity Portfolio, Aspiring SOC Analyst, Vulnerability Assessment, Penetration Testing, Splunk Log Analysis, Active Directory Security, Offenso Hackers Academy, Wayanad Kerala"
+    />
+    <meta name="author" content="Abhimannyu V A" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Abhimannyu V A — Aspiring Cybersecurity &amp; SOC Analyst"
+    />
+    <meta
+      property="og:description"
+      content="Exploring Threats. Understanding Vulnerabilities. Building Digital Resilience."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("portfolio-theme");
+          var useDark = saved ? saved === "dark" : true;
+          document.documentElement.classList.toggle("dark", useDark);
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+    </div>
+
+    <canvas id="network-canvas" aria-hidden="true"></canvas>
+
+    <!-- Navigation -->
+    <header class="site-header">
+      <nav class="navbar" id="main-navbar" aria-label="Primary navigation">
+        <a href="./index.html" class="brand-link">
+          <svg viewBox="0 0 32 32" fill="none" width="28" height="28" aria-hidden="true">
+            <defs>
+              <linearGradient id="navShieldGrad" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#10B981" />
+                <stop offset="100%" stop-color="#38BDF8" />
+              </linearGradient>
+            </defs>
+            <path d="M16 3L26.5 7.5V15.5C26.5 22.1 22 27.6 16 29.5C10 27.6 5.5 22.1 5.5 15.5V7.5L16 3Z" stroke="url(#navShieldGrad)" stroke-width="1.75" fill="url(#navShieldGrad)" fill-opacity="0.1" />
+            <path d="M11.5 20.5L16 10.5L20.5 20.5M13.2 17.3H18.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="brand-link__text">
+            <span class="brand-link__name">Abhimannyu V A</span>
+            <span class="brand-link__sub">Cybersecurity · SOC</span>
+          </span>
+        </a>
+
+        <div class="nav-links" id="desktop-nav-links">
+          <a href="#about" class="nav-link" data-section="about">About</a>
+          <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+          <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+          <a href="#terminal" class="nav-link" data-section="terminal">Terminal</a>
+          <a href="#journey" class="nav-link" data-section="journey">Journey</a>
+          <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+        </div>
+
+        <div class="nav-controls">
+          <button
+            type="button"
+            class="cmd-trigger"
+            id="open-cmd-btn"
+            aria-label="Open command palette"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" />
+            </svg>
+            <span>Search</span>
+            <kbd class="kbd">Ctrl K</kbd>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle-btn"
+            aria-label="Switch to light mode"
+          >
+            <span id="theme-icon-slot" aria-hidden="true"></span>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="Open menu"
+            aria-expanded="false"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+        <a href="#about" class="mobile-drawer__link" data-section="about">About</a>
+        <a href="#skills" class="mobile-drawer__link" data-section="skills">Skills</a>
+        <a href="#projects" class="mobile-drawer__link" data-section="projects">Projects</a>
+        <a href="#terminal" class="mobile-drawer__link" data-section="terminal">Terminal</a>
+        <a href="#journey" class="mobile-drawer__link" data-section="journey">Journey</a>
+        <a href="#contact" class="mobile-drawer__link" data-section="contact">Contact</a>
+        <button
+          type="button"
+          id="mobile-cmd-btn"
+          class="mobile-drawer__link"
+          style="display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border-subtle);background:transparent;cursor:pointer;margin-top:0.25rem;"
+        >
+          <span>Command Palette</span>
+          <kbd class="kbd">Ctrl K</kbd>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section id="hero" class="hero">
+        <div class="hero__glow" aria-hidden="true"></div>
+        <div class="container hero__grid">
+          <div>
+            <span class="badge badge--emerald">
+              <span class="pulse-dot">
+                <span class="pulse-dot__ping"></span>
+                <span class="pulse-dot__core"></span>
+              </span>
+              <span id="hero-availability">Open to Entry-Level SOC &amp; Cybersecurity Opportunities</span>
+            </span>
+
+            <p class="hero__name" id="hero-name">Abhimannyu V A</p>
+            <p class="hero__role" id="hero-animated-role">&gt;_ Aspiring Cybersecurity &amp; SOC Analyst</p>
+
+            <h1 class="hero__headline" id="hero-headline">
+              Exploring Threats. Understanding Vulnerabilities. Building Digital Resilience.
+            </h1>
+
+            <p class="hero__intro" id="hero-intro">
+              Fresher with a Bachelor of Computer Applications (BCA) from Bangalore University and practical cybersecurity training at Offenso Hackers Academy. Focused on building real-world capability across SOC monitoring, log analysis, vulnerability assessment, and hands-on security testing.
+            </p>
+
+            <div class="hero__actions">
+              <span class="magnetic-wrap">
+                <a href="#projects" class="btn btn--primary btn--lg">
+                  View Projects
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m7 7 10 10" />
+                    <path d="M17 7v10H7" />
+                  </svg>
+                </a>
+              </span>
+
+              <span class="magnetic-wrap" id="hero-resume-wrap"></span>
+
+              <span class="magnetic-wrap">
+                <a href="#contact" class="btn btn--outline btn--lg">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                  Contact Me
+                </a>
+              </span>
+            </div>
+
+            <div class="hero__trust" id="hero-trust-strip"></div>
+          </div>
+
+          <!-- Right column: Security Readiness Profile Card (No Photo) -->
+          <div>
+            <div class="glass-panel readiness-card">
+              <div class="readiness-card__hairline" aria-hidden="true"></div>
+
+              <div class="readiness-card__head">
+                <div class="readiness-card__brand">
+                  <div class="readiness-card__icon">
+                    <svg viewBox="0 0 32 32" fill="none" width="24" height="24" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="cardShieldGrad" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#10B981" />
+                          <stop offset="100%" stop-color="#38BDF8" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M16 3L26.5 7.5V15.5C26.5 22.1 22 27.6 16 29.5C10 27.6 5.5 22.1 5.5 15.5V7.5L16 3Z" stroke="url(#cardShieldGrad)" stroke-width="1.75" fill="url(#cardShieldGrad)" fill-opacity="0.1" />
+                      <path d="M11.5 20.5L16 10.5L20.5 20.5M13.2 17.3H18.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-display" style="margin:0;font-size:0.875rem;font-weight:600;">
+                      Security Readiness Profile
+                    </p>
+                    <p class="font-mono" style="margin:0.15rem 0 0;font-size:0.6875rem;color:var(--text-muted);">
+                      Fresher · Lab-Focused Practitioner
+                    </p>
+                  </div>
+                </div>
+                <span class="badge badge--blue badge--mono">SOC / VAPT</span>
+              </div>
+
+              <div class="readiness-card__pillars">
+                <div class="pillar-box">
+                  <div class="pillar-box__title" style="color:var(--accent-emerald);">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="16" rx="3" />
+                      <path d="M6.5 13H9L11 9L13.5 16L15.5 11.5L17.5 13" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Defensive &amp; SOC Monitoring
+                  </div>
+                  <p class="pillar-box__text">
+                    Splunk SPL queries, authentication anomaly triage, web access log inspection, and packet analysis with Wireshark.
+                  </p>
+                </div>
+
+                <div class="pillar-box">
+                  <div class="pillar-box__title" style="color:var(--accent-blue);">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                      <circle cx="12" cy="5" r="2.2" />
+                      <circle cx="5.5" cy="18" r="2.2" />
+                      <circle cx="18.5" cy="18" r="2.2" />
+                      <path d="M10.7 6.9L6.7 16M13.3 6.9L17.3 16M7.7 18H16.3" stroke-linecap="round" opacity="0.7" />
+                    </svg>
+                    Offensive &amp; Assessment Labs
+                  </div>
+                  <p class="pillar-box__text">
+                    Active Directory enumeration (BloodHound, Impacket, NetExec), Burp Suite web testing, DIVA Android labs, and ESP8266 Hardware CTF.
+                  </p>
+                </div>
+              </div>
+
+              <div class="readiness-card__meta">
+                <div class="meta-tile">
+                  <div class="meta-tile__label">Training</div>
+                  <p class="meta-tile__value" id="card-training">OCSP · Offenso Hackers Academy, Kochi</p>
+                </div>
+                <div class="meta-tile">
+                  <div class="meta-tile__label">Languages</div>
+                  <p class="meta-tile__value" id="card-languages">English · Malayalam</p>
+                </div>
+              </div>
+
+              <a href="#terminal" class="cli-quick-link">
+                <span class="font-mono">Try interactive CLI shell</span>
+                <span class="font-mono" style="color:var(--accent-blue);">whoami →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="badge badge--blue badge--mono">01 · About Me</span>
+            <h2 class="section-title" id="about-heading"></h2>
+          </div>
+
+          <div class="bento-about">
+            <div class="glass-panel card-pad reveal">
+              <div class="font-mono" style="font-size:0.75rem;color:var(--accent-emerald);margin-bottom:1rem;">
+                &gt;_ PROFILE OVERVIEW · FRESHER
+              </div>
+              <div class="about-prose" id="about-paragraphs"></div>
+            </div>
+
+            <div class="bento-about__facts" id="about-facts"></div>
+          </div>
+
+          <div class="principles-grid" id="about-principles"></div>
+        </div>
+      </section>
+
+      <!-- Technical Skills Section -->
+      <section id="skills" class="section">
+        <div class="container">
+          <div class="section-header section-header--split reveal">
+            <div>
+              <span class="badge badge--emerald badge--mono">02 · Technical Skills</span>
+              <h2 class="section-title">Practical capabilities built through study and labs</h2>
+            </div>
+            <p class="section-desc">
+              Described with honest proficiency context—reflecting academic and hands-on training experience rather than arbitrary progress bars.
+            </p>
+          </div>
+
+          <div class="skills-grid" id="skills-grid"></div>
+        </div>
+      </section>
+
+      <!-- Featured Projects Section -->
+      <section id="projects" class="section">
+        <div class="container">
+          <div class="section-header section-header--split reveal">
+            <div>
+              <span class="badge badge--blue badge--mono">03 · Featured Projects &amp; Labs</span>
+              <h2 class="section-title">Hands-on labs, investigations, and academic builds</h2>
+            </div>
+            <p class="section-desc">
+              Select a category to filter or open any project for its complete methodology, tools, findings, lessons learned, and screenshot placeholders.
+            </p>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filter projects by category" id="project-filter-tabs"></div>
+
+          <div class="projects-grid" id="projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- Interactive Terminal Section -->
+      <section id="terminal" class="section">
+        <div class="container">
+          <div class="section-header section-header--split reveal">
+            <div>
+              <span class="badge badge--emerald badge--mono">04 · Interactive Terminal</span>
+              <h2 class="section-title">Explore the portfolio via CLI</h2>
+            </div>
+            <p class="section-desc">
+              A safe, read-only command interface running entirely in your browser. Click a command chip or type directly below.
+            </p>
+          </div>
+
+          <div class="terminal-window reveal">
+            <div class="terminal-chrome">
+              <div class="terminal-dots">
+                <span class="dot dot--red"></span>
+                <span class="dot dot--amber"></span>
+                <span class="dot dot--green"></span>
+                <span class="font-mono" style="margin-left:0.5rem;font-size:0.75rem;color:#94a3b8;">
+                  abhimannyu@sec-portfolio:~
+                </span>
+              </div>
+              <button type="button" id="terminal-reset-btn" class="term-chip">
+                Reset
+              </button>
+            </div>
+
+            <div class="terminal-chips" id="terminal-chips">
+              <span class="font-mono" style="font-size:0.7rem;color:#64748b;">Quick run:</span>
+            </div>
+
+            <div class="terminal-body" id="terminal-body"></div>
+
+            <form class="terminal-form" id="terminal-form">
+              <label for="portfolio-terminal-input" style="color:#34d399;flex-shrink:0;">
+                visitor@portfolio:~$
+              </label>
+              <input
+                type="text"
+                id="portfolio-terminal-input"
+                class="terminal-input"
+                placeholder="Type a command (e.g., help, skills, projects)..."
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Journey, Certifications, Career Interests & Practical Labs -->
+      <section id="journey" class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="badge badge--blue badge--mono">05 · Education, Labs &amp; Focus</span>
+            <h2 class="section-title">Learning timeline, practical labs, and career direction</h2>
+          </div>
+
+          <div class="journey-grid">
+            <div>
+              <h3 class="font-display" style="margin:0 0 1.25rem;font-size:1.1rem;font-weight:600;">
+                Education &amp; Learning Timeline
+              </h3>
+              <div class="timeline" id="timeline-list"></div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:2rem;">
+              <div>
+                <h3 class="font-display" style="margin:0 0 1.25rem;font-size:1.1rem;font-weight:600;">
+                  Certifications (Editable Placeholders)
+                </h3>
+                <div id="certifications-list" style="display:flex;flex-direction:column;gap:1rem;"></div>
+              </div>
+
+              <div>
+                <h3 class="font-display" style="margin:0 0 1.25rem;font-size:1.1rem;font-weight:600;">
+                  Career Interests
+                </h3>
+                <div class="glass-panel" id="interests-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:3.5rem;">
+            <h3 class="font-display" style="margin:0 0 1.25rem;font-size:1.1rem;font-weight:600;">
+              Practical Cybersecurity Labs
+            </h3>
+            <div class="labs-grid" id="labs-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="badge badge--emerald badge--mono">06 · Contact &amp; Connect</span>
+            <h2 class="section-title">Let&apos;s connect for entry-level SOC &amp; security roles</h2>
+            <p class="section-desc" style="margin-top:0.75rem;max-width:42rem;font-size:0.95rem;color:var(--text-secondary);">
+              Available for junior SOC Analyst, Cybersecurity Analyst intern, and Vulnerability Assessment trainee opportunities. Reach out via LinkedIn, email, or the inquiry draft composer below.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="glass-panel card-pad" id="contact-channels"></div>
+
+            <div class="glass-panel card-pad">
+              <h3 class="font-display" style="margin:0;font-size:1.15rem;font-weight:600;">
+                Draft an Inquiry
+              </h3>
+              <p id="composer-hint" style="margin:0.35rem 0 0;font-size:0.78rem;color:var(--text-muted);"></p>
+
+              <form id="contact-form" style="margin-top:1.5rem;display:flex;flex-direction:column;gap:1rem;">
+                <div class="form-grid-2">
+                  <div>
+                    <label for="contact-name" class="field-label">Your Name</label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      required
+                      placeholder="Recruiter or Hiring Manager"
+                      class="field-input"
+                    />
+                  </div>
+                  <div>
+                    <label for="contact-org" class="field-label">Organization / Team (Optional)</label>
+                    <input
+                      id="contact-org"
+                      type="text"
+                      placeholder="Security Operations Team"
+                      class="field-input"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="contact-message" class="field-label">Message</label>
+                  <textarea
+                    id="contact-message"
+                    required
+                    placeholder="Share role details, interview scheduling, or lab discussion..."
+                    class="field-textarea"
+                  ></textarea>
+                </div>
+
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;padding-top:0.25rem;">
+                  <button type="submit" class="btn btn--primary btn--lg" id="composer-submit-btn">
+                    Open Email Draft
+                  </button>
+                  <a
+                    id="composer-linkedin-link"
+                    href="https://www.linkedin.com/in/abhimannyuva"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="font-size:0.75rem;font-weight:500;color:var(--accent-blue);"
+                  >
+                    Message directly on LinkedIn →
+                  </a>
+                </div>
+
+                <p
+                  id="composer-feedback"
+                  role="status"
+                  style="display:none;margin:0;padding:0.65rem 0.9rem;border-radius:var(--radius-md);border:1px solid var(--accent-emerald-border);background:var(--accent-emerald-soft);color:var(--accent-emerald-text);font-size:0.78rem;"
+                ></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="brand-link" style="padding:0;">
+            <svg viewBox="0 0 32 32" fill="none" width="24" height="24" aria-hidden="true">
+              <defs>
+                <linearGradient id="footShieldGrad" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#10B981" />
+                  <stop offset="100%" stop-color="#38BDF8" />
+                </linearGradient>
+              </defs>
+              <path d="M16 3L26.5 7.5V15.5C26.5 22.1 22 27.6 16 29.5C10 27.6 5.5 22.1 5.5 15.5V7.5L16 3Z" stroke="url(#footShieldGrad)" stroke-width="1.75" fill="url(#footShieldGrad)" fill-opacity="0.1" />
+              <path d="M11.5 20.5L16 10.5L20.5 20.5M13.2 17.3H18.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div>
+              <p class="font-display" style="margin:0;font-size:0.875rem;font-weight:600;">Abhimannyu V A</p>
+              <p style="margin:0;font-size:0.75rem;color:var(--text-muted);">
+                Aspiring Cybersecurity &amp; SOC Analyst · Wayanad, Kerala, India
+              </p>
+            </div>
+          </div>
+
+          <div class="footer-links" id="footer-links"></div>
+        </div>
+
+        <p class="font-mono" style="margin:1.5rem 0 0;font-size:0.6875rem;color:var(--text-muted);">
+          Press Ctrl+K / ⌘K anywhere to open quick navigation · All lab projects represent controlled training &amp; academic environments.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Command Palette Modal -->
+    <div
+      class="cmd-backdrop"
+      id="cmd-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Command palette"
+    >
+      <div class="cmd-modal" id="cmd-modal">
+        <div class="cmd-search-row">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="text"
+            id="cmd-input"
+            class="cmd-input"
+            placeholder="Jump to a section, project case study, or action..."
+            aria-label="Search portfolio commands"
+          />
+          <button type="button" id="cmd-close-btn" class="icon-btn" style="width:1.75rem;height:1.75rem;" aria-label="Close command palette">
+            ✕
+          </button>
+        </div>
+        <div class="cmd-list" id="cmd-list"></div>
+        <div style="display:flex;justify-content:space-between;padding:0.5rem 1rem;border-top:1px solid var(--border-subtle);font-family:var(--font-mono);font-size:0.6875rem;color:var(--text-muted);">
+          <span>↑↓ navigate · ↵ select</span>
+          <span>ESC to close</span>
+        </div>
+      </div>
+    </div>
+
+    <script src="./js/portfolio-data.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>
